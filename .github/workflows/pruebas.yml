@@ -16,31 +16,47 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Descargar el código e instalar Python
+      # 1. Descargar el código
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
+      # 2. Configurar Python
       - name: Configurar Python 3.14
         uses: actions/setup-python@v5
         with:
           python-version: "3.14"
 
-      # 2. Instalar dependencias
+      # 3. Instalar dependencias
       - name: Instalar las dependencias
         run: pip install -r requirements.txt
 
-      # 3. Ejecutar pruebas con pytest
+      # 4. Diagnosticar calculadora
+      - name: Verificar archivo calculadora
+        run: |
+          echo "COMMIT ACTUAL:"
+          git rev-parse HEAD
+
+          echo "ARCHIVOS CALCULADORA:"
+          find . -name "calculadora.py"
+
+          echo "CODIGO PUBLICADO:"
+          git show HEAD:calculadora.py
+
+          echo "RESULTADO DE RESTA:"
+          python -c "import calculadora; print(calculadora.__file__); print(calculadora.resta(4,2))"
+
+      # 5. Ejecutar pruebas
       - name: Ejecutar las pruebas con pytest
         run: pytest -v
 
-      # 4. Construir la imagen Docker
+      # 6. Construir imagen Docker
       - name: Construir la imagen
         run: docker build -t ghcr.io/kfrtipan/miapp1:0.0.0 .
 
-      # 5. Iniciar sesión en GHCR
+      # 7. Login a GHCR
       - name: Login a GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
-      # 6. Subir la imagen a GHCR
+      # 8. Subir imagen a GHCR
       - name: Subir la imagen a GHCR
         run: docker push ghcr.io/kfrtipan/miapp1:0.0.0
