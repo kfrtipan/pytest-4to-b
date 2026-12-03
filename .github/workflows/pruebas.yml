@@ -1,31 +1,46 @@
+
 name: Python pruebas de calculadora
 
 on:
   push:
-    branches: "main" 
+    branches:
+      - main
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   pruebas:
-    name: Ejecupar pruebas de python con pytest
+    name: Ejecutar pruebas de Python con pytest
     runs-on: ubuntu-latest
 
     steps:
-    # 1. Descargar el código del repositorio e nstalar python
-    - uses: actions/checkout@v4
-    - name: Configurar python 3.14
-      uses: actions/setup-python@v5
-      with:
-        python-version: "3.14"
-        
-    # 2. Instalacion de dependencias
-    - name: Instalar las dependencias
-      run: pip install -r requirements.txt
+      # 1. Descargar el código e instalar Python
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
 
-    # 3. Ejecutar las prueba    
-    - name: Ejecutar las prueas con pytest
-      run: pytest -v
-    
-    # 4. Contruir la imagen de docker
+      - name: Configurar Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      # 2. Instalar dependencias
+      - name: Instalar las dependencias
+        run: pip install -r requirements.txt
+
+      # 3. Ejecutar pruebas con pytest
+      - name: Ejecutar las pruebas con pytest
+        run: pytest -v
+
+      # 4. Construir la imagen Docker
+      - name: Construir la imagen
+        run: docker build -t ghcr.io/kfrtipan/miapp1:0.0.0 .
+
+      # 5. Iniciar sesión en GHCR
+      - name: Login a GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      # 6. Subir la imagen a GHCR
+      - name: Subir la imagen a GHCR
+        run: docker push ghcr.io/kfrtipan/miapp1:0.0.0
