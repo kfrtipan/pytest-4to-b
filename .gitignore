@@ -1,0 +1,14 @@
+# Entornos virtuales
+venv/
+.venv/
+
+# Archivos Python
+__pycache__/
+*.pyc
+
+# Pytest
+.pytest_cache/
+
+# Visual Studio Code
+.vscode/
+.claude/

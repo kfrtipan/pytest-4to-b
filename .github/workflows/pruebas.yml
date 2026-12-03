@@ -1,0 +1,31 @@
+name: Python pruebas de calculadora
+
+on:
+  push:
+    branches: "main" 
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Ejecupar pruebas de python con pytest
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Descargar el código del repositorio e nstalar python
+    - uses: actions/checkout@v4
+    - name: Configurar python 3.14
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.14"
+        
+    # 2. Instalacion de dependencias
+    - name: Instalar las dependencias
+      run: pip install -r requirements.txt
+
+    # 3. Ejecutar las prueba    
+    - name: Ejecutar las prueas con pytest
+      run: pytest -v
+    
+    # 4. Contruir la imagen de docker
