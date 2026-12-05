@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Python</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e9eef5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .contenedor {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 340px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b55;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2457a6;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .resultado {
+            color: green;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contenedor">
+
+        <h1>Calculadora Python</h1>
+
+        <form method="POST">
+
+            <input type="number" step="any"
+                   name="numero1"
+                   placeholder="Primer número"
+                   required>
+
+            <input type="number" step="any"
+                   name="numero2"
+                   placeholder="Segundo número"
+                   required>
+
+            <select name="operacion">
+                <option value="suma">Suma</option>
+                <option value="resta">Resta</option>
+                <option value="multiplicacion">Multiplicación</option>
+                <option value="division">División</option>
+            </select>
+
+            <button type="submit">Calcular</button>
+
+        </form>
+
+        {% if resultado is not none %}
+            <p class="resultado">
+                Resultado: {{ resultado }}
+            </p>
+        {% endif %}
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+    </div>
+</body>
+</html>
